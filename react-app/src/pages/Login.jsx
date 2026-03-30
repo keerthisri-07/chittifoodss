@@ -1,20 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotification } from '../contexts/NotificationContext';
 
 export default function Login() {
-  const { user } = useAuth();
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const { show } = useNotification();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  if (user) {
-    navigate('/profile', { replace: true });
-    return null;
-  }
+  useEffect(() => {
+    if (user) navigate('/profile', { replace: true });
+  }, [user, navigate]);
+
+  if (user) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();

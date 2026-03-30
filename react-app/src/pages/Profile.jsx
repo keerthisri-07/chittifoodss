@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotification } from '../contexts/NotificationContext';
@@ -12,11 +12,14 @@ export default function Profile() {
   const [phone, setPhone] = useState(user?.phone || '');
   const [address, setAddress] = useState(user?.address || '');
 
-  if (!user) {
-    show('Please login first.', 'error');
-    setTimeout(() => navigate('/login'), 500);
-    return null;
-  }
+  useEffect(() => {
+    if (!user) {
+      show('Please login first.', 'error');
+      navigate('/login', { replace: true });
+    }
+  }, [user, show, navigate]);
+
+  if (!user) return null;
 
   const handleSave = (e) => {
     e.preventDefault();
