@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChittiFoodss • Orders</title>
+  <meta name="description" content="Track your ChittiFoodss order delivery status in real-time." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="notification-container" id="notification-container"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">ChittiFoodss</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart <span class="badge" id="nav-cart-count">0</span></a>
+        <a href="login.html" class="btn btn-outline" id="nav-login-btn">Login</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="orders-page">
+    <div class="container">
+      <div class="section-header">
+        <h1>Order Tracking</h1>
+        <p>Keep an eye on your delivery status and estimated arrival.</p>
+      </div>
+
+      <div class="order-tracker" id="order-tracker">
+        <div class="tracker-step" data-step="placed">
+          <div class="step-marker"></div>
+          <div class="step-content">
+            <h3>Order Placed</h3>
+            <p>Your order has been received and will be prepared shortly.</p>
+          </div>
+        </div>
+
+        <div class="tracker-step" data-step="preparing">
+          <div class="step-marker"></div>
+          <div class="step-content">
+            <h3>Preparing</h3>
+            <p>Our chefs are cooking your meal fresh.</p>
+          </div>
+        </div>
+
+        <div class="tracker-step" data-step="out">
+          <div class="step-marker"></div>
+          <div class="step-content">
+            <h3>Out for Delivery</h3>
+            <p>The delivery partner is on the way with your order.</p>
+          </div>
+        </div>
+
+        <div class="tracker-step" data-step="delivered">
+          <div class="step-marker"></div>
+          <div class="step-content">
+            <h3>Delivered</h3>
+            <p>Your order has been delivered. Enjoy!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate-card">
+        <h2>Estimated delivery</h2>
+        <p class="estimate" id="estimate-time">--</p>
+        <p class="delivery-info" id="order-address"></p>
+        <p class="delivery-info" id="order-payment"></p>
+        <button id="refresh-status" class="btn btn-primary">Refresh status</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <h3>ChittiFoodss</h3>
+        <p>Home-cooked meals, student-friendly pricing, and hot delivery in minutes.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@chittifoodss.example</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© <span id="year"></span> ChittiFoodss. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=2"></script>
+  <script>
+    const statusStages = [
+      { key: 'placed', label: 'Order Placed', etaMin: 15 },
+      { key: 'preparing', label: 'Preparing', etaMin: 12 },
+      { key: 'out', label: 'Out for Delivery', etaMin: 8 },
+      { key: 'delivered', label: 'Delivered', etaMin: 0 }
+    ];
+
+    function updateOrderStatus() {
+      const status = localStorage.getItem('chittiOrderStatus') || 'placed';
+      const orderTracker = document.getElementById('order-tracker');
+      const activeIndex = statusStages.findIndex((s) => s.key === status);
+      orderTracker.querySelectorAll('.tracker-step').forEach((step, index) => {
+        step.classList.toggle('active', index <= activeIndex);
+        step.classList.toggle('current', index === activeIndex);
+      });
+
+      const estimateTime = document.getElementById('estimate-time');
+      const orderAddress = document.getElementById('order-address');
+      const lastOrder = JSON.parse(localStorage.getItem('chittiLastOrder') || 'null');
+      const stage = statusStages[activeIndex] || statusStages[0];
+
+      if (stage.key === 'delivered') {
+        estimateTime.textContent = 'Delivered! Enjoy your meal.';
+      } else {
+        estimateTime.textContent = `~ ${stage.etaMin} mins`;
+      }
+
+      if (lastOrder?.address) {
+        orderAddress.textContent = `Delivering to: ${lastOrder.address}`;
+        if (lastOrder.contact) {
+          orderAddress.textContent += ` | Contact: ${lastOrder.contact}`;
+        }
+      } else {
+        orderAddress.textContent = '';
+      }
+
+      const orderPayment = document.getElementById('order-payment');
+      if (lastOrder?.paymentMethod) {
+        const label = {
+          cod: 'Cash on Delivery',
+          upi: 'UPI',
+          card: 'Card'
+        }[lastOrder.paymentMethod] || lastOrder.paymentMethod;
+        orderPayment.textContent = `Payment: ${label}`;
+      } else {
+        orderPayment.textContent = '';
+      }
+    }
+
+    document.getElementById('refresh-status').addEventListener('click', () => {
+      const statusOrder = localStorage.getItem('chittiOrderStatus') || 'placed';
+      const next = {
+        placed: 'preparing',
+        preparing: 'out',
+        out: 'delivered',
+        delivered: 'delivered'
+      }[statusOrder] || 'placed';
+      localStorage.setItem('chittiOrderStatus', next);
+      updateOrderStatus();
+      showNotification('Status updated!', 'info');
+    });
+
+    updateOrderStatus();
+  </script>
+</body>
+</html>

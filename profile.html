@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChittiFoodss • My Profile</title>
+  <meta name="description" content="Manage your ChittiFoodss profile, view order history, and update your details." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="notification-container" id="notification-container"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">ChittiFoodss</a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart <span class="badge" id="nav-cart-count">0</span></a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html" class="btn btn-outline" id="nav-login-btn">Login</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile-page">
+    <div class="container">
+      <div class="section-header">
+        <h1>My Profile</h1>
+        <p>Manage your account details and preferences.</p>
+      </div>
+
+      <div class="profile-layout">
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">👤</div>
+          <h2 class="profile-name" id="profile-name">--</h2>
+          <p class="profile-email" id="profile-email">--</p>
+          <p class="profile-joined" id="profile-joined"></p>
+        </div>
+
+        <!-- Profile Details Form -->
+        <div class="profile-details-card">
+          <h2>Account Details</h2>
+          <form id="profile-form">
+            <label>
+              Full Name
+              <input type="text" id="profile-name-input" placeholder="Your full name" />
+            </label>
+            <label>
+              Email
+              <input type="email" id="profile-email-input" disabled />
+            </label>
+            <label>
+              Phone
+              <input type="tel" id="profile-phone-input" placeholder="+91 98765 43210" />
+            </label>
+            <label>
+              Default Address
+              <textarea id="profile-address-input" rows="3" placeholder="Your delivery address"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="profile-actions-card">
+          <h2>Quick Actions</h2>
+          <div class="profile-actions">
+            <a href="orders.html" class="profile-action-btn">
+              <span class="action-icon">📦</span>
+              <span>My Orders</span>
+            </a>
+            <a href="cart.html" class="profile-action-btn">
+              <span class="action-icon">🛒</span>
+              <span>My Cart</span>
+            </a>
+            <a href="menu.html" class="profile-action-btn">
+              <span class="action-icon">🍽️</span>
+              <span>Browse Menu</span>
+            </a>
+            <button class="profile-action-btn logout-btn" id="logout-btn">
+              <span class="action-icon">🚪</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <h3>ChittiFoodss</h3>
+        <p>Home-cooked meals, student-friendly pricing, and hot delivery in minutes.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@chittifoodss.example</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© <span id="year"></span> ChittiFoodss. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=2"></script>
+  <script>
+    function initProfile() {
+      const user = JSON.parse(localStorage.getItem('chittiCurrentUser') || 'null');
+
+      if (!user) {
+        showNotification('Please login first.', 'error');
+        setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+        return;
+      }
+
+      // Populate profile card
+      const initial = (user.name || user.email[0]).charAt(0).toUpperCase();
+      document.getElementById('profile-avatar').textContent = initial;
+      document.getElementById('profile-name').textContent = user.name || user.email.split('@')[0];
+      document.getElementById('profile-email').textContent = user.email;
+
+      if (user.joinedAt) {
+        const date = new Date(user.joinedAt);
+        document.getElementById('profile-joined').textContent = `Member since ${date.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}`;
+      }
+
+      // Populate form
+      document.getElementById('profile-name-input').value = user.name || '';
+      document.getElementById('profile-email-input').value = user.email || '';
+      document.getElementById('profile-phone-input').value = user.phone || '';
+      document.getElementById('profile-address-input').value = user.address || '';
+
+      // Save changes
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        user.name = document.getElementById('profile-name-input').value.trim();
+        user.phone = document.getElementById('profile-phone-input').value.trim();
+        user.address = document.getElementById('profile-address-input').value.trim();
+
+        localStorage.setItem('chittiCurrentUser', JSON.stringify(user));
+
+        // Also update in users list
+        const users = JSON.parse(localStorage.getItem('chittiUsers') || '[]');
+        const idx = users.findIndex(u => u.email === user.email);
+        if (idx !== -1) {
+          users[idx] = { ...users[idx], ...user };
+          localStorage.setItem('chittiUsers', JSON.stringify(users));
+        }
+
+        document.getElementById('profile-name').textContent = user.name || user.email.split('@')[0];
+        showNotification('Profile updated successfully! ✅', 'success');
+      });
+
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        localStorage.removeItem('chittiCurrentUser');
+        showNotification('Logged out successfully.', 'info');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initProfile);
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChittiFoodss • Login</title>
+  <meta name="description" content="Login to your ChittiFoodss account to order home-cooked Indian meals." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="notification-container" id="notification-container"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">ChittiFoodss</a>
+      <nav class="nav-links">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart <span class="badge" id="nav-cart-count">0</span></a>
+        <a href="orders.html">Orders</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p>Login to continue ordering your favorite meals.</p>
+      <form id="login-form">
+        <label>
+          Email
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required placeholder="•••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+      <p class="auth-footer">
+        New here? <a href="#" id="signup-link">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <h3>ChittiFoodss</h3>
+        <p>Home-cooked meals, student-friendly pricing, and hot delivery in minutes.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@chittifoodss.example</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© <span id="year"></span> ChittiFoodss. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=2"></script>
+  <script src="js/login.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChittiFoodss • Cart</title>
+  <meta name="description" content="Review your cart and place your order for home-cooked Indian food." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="notification-container" id="notification-container"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">ChittiFoodss</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html" class="btn btn-outline" id="nav-login-btn">Login</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cart-section">
+      <div class="container">
+        <div class="section-header">
+          <h1>Your cart</h1>
+          <p>Review your items, update quantities, and place your order.</p>
+        </div>
+
+        <div class="cart-layout">
+          <div class="cart-items" id="cart-items"></div>
+
+          <aside class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+              <span>Items total</span>
+              <span id="items-total">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span>₹30</span>
+            </div>
+            <div class="summary-row total">
+              <span>Grand total</span>
+              <span id="grand-total">₹0</span>
+            </div>
+            <div class="address-group">
+              <label for="delivery-house">House / Flat No.</label>
+              <input type="text" id="delivery-house" placeholder="e.g. 12-3-456, Flat 2B" />
+            </div>
+            <div class="address-group">
+              <label for="delivery-colony">Colony / Area</label>
+              <input type="text" id="delivery-colony" placeholder="e.g. Jubilee Hills, Sector 5" />
+            </div>
+            <div class="address-group">
+              <label for="delivery-landmark">Nearby Landmark</label>
+              <input type="text" id="delivery-landmark" placeholder="e.g. Near City Mall, Opp. Bus Stop" />
+            </div>
+            <div class="address-group">
+              <label for="delivery-contact">Contact Number</label>
+              <input type="tel" id="delivery-contact" placeholder="+91 98765 43210" />
+            </div>
+            <div class="address-group">
+              <label for="payment-method">Payment method</label>
+              <select id="payment-method">
+                <option value="cod">Cash on Delivery</option>
+                <option value="upi">UPI</option>
+                <option value="card">Card</option>
+              </select>
+            </div>
+
+            <!-- UPI Details -->
+            <div id="upi-details" class="payment-details" style="display:none;">
+              <div class="address-group">
+                <label for="upi-id">UPI ID</label>
+                <input type="text" id="upi-id" placeholder="e.g. yourname@upi, 9876543210@paytm" />
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div id="card-details" class="payment-details" style="display:none;">
+              <div class="address-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" />
+              </div>
+              <div class="payment-row">
+                <div class="address-group">
+                  <label for="card-expiry">Expiry (MM/YY)</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="address-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="password" id="card-cvv" placeholder="•••" maxlength="4" />
+                </div>
+              </div>
+              <div class="address-group">
+                <label for="card-name">Name on Card</label>
+                <input type="text" id="card-name" placeholder="e.g. Sai Kumar" />
+              </div>
+            </div>
+
+            <button id="place-order" class="btn btn-primary btn-block">Place Order</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <h3>ChittiFoodss</h3>
+        <p>Home-cooked meals, student-friendly pricing, and hot delivery in minutes.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Email: support@chittifoodss.example</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© <span id="year"></span> ChittiFoodss. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=2"></script>
+  <script src="js/cart.js?v=2"></script>
+</body>
+</html>
